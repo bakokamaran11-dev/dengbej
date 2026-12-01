@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+release/
+*.exe
+.env
+.env.*
+*.log
+ffmpeg/

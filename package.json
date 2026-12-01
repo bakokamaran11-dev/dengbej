@@ -1,0 +1,77 @@
+{
+  "name": "dengbej-gemini",
+  "version": "1.1.1",
+  "description": "Sorani Kurdish speech-to-text with Gemini 3.8 Flash",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build:web": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=cjs --external:vite --outfile=dist-server/server.cjs",
+    "build": "npm run check && npm run build:web && npm run build:server",
+    "package:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@google/genai": "3.0.0",
+    "dotenv": "17.2.3",
+    "express": "4.21.2",
+    "lucide-react": "0.546.0",
+    "motion": "12.23.24",
+    "react": "19.0.1",
+    "react-dom": "19.0.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/express": "4.17.21",
+    "@types/node": "22.14.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.0"
+  },
+  "build": {
+    "appId": "com.dengbej.sorani.gemini",
+    "productName": "Dengbej",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/index.html",
+      "dist/assets/**/*",
+      "dist-server/server.cjs",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Dengbej-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dengbej",
+      "uninstallDisplayName": "Dengbej",
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false
+    },
+    "electronVersion": "45.2.3",
+    "extraResources": [
+      {
+        "from": "ffmpeg",
+        "to": "ffmpeg"
+      }
+    ]
+  }
+}
